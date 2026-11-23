@@ -9,6 +9,9 @@ from contextlib import contextmanager
 import json
 import os
 import re
+import sys
+import time
+import uuid
 from datetime import datetime, timezone
 
 try:
@@ -258,6 +261,11 @@ def restart_activity():
     Keeps the participant's condition, forms, ID, consent and test answers,
     and returns to the lesson introduction (never to consent or pre-test).
     """
+    # Logging only: keep a copy of the F1-F3 answers that are cleared here.
+    if st.session_state.get("free_text"):
+        study_data().setdefault("free_text_before_restart", []).append(
+            st.session_state.free_text)
+    log_event("restart")
     kept = {
         key: st.session_state[key]
         for key in ("study", "study_data")
@@ -624,6 +632,7 @@ def render_ai_tutor_chat(prompt_id, state, interactive):
                 reply = get_free_text_reply(prompt_id, state["chat"],
                                             ai_config)
             except Exception as error:  # shown to the learner, retryable
+                log_event("llm_error", prompt_id, type(error).__name__)
                 st.error(ai_error_message(error))
                 st.button("Try again", key=f"ft_{prompt_id}_retry")
                 return
@@ -935,9 +944,241 @@ def now_iso():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+# ============================================================
+# Data logging: private Google Sheet (service account, gspread)
+# ============================================================
+# Two rows per participant: one in tab "starts" at consent, one in tab
+# "completes" when the post-test is submitted. Everything in between is
+# kept in study_data() (which survives "Start Over") and written once at
+# the end. Secrets: SHEET_KEY and [gcp_service_account].
+# Saving never interrupts the lesson: retry once, then print the row to
+# the app logs so it can be recovered by hand.
+
+START_TAB = "starts"
+END_TAB = "completes"
+SHEETS_CELL_LIMIT = 49000  # Google Sheets allows 50,000 characters per cell
+
+# In-lesson multiple-choice checks: (id, "checked" flag, "correct" flag,
+# radio key). Changing the answer resets the "checked" flag, so every
+# False → True switch of that flag is one attempt.
+LESSON_CHECKS = (
+    ("sample", "sample_checked", "correct_step1", "sample_question"),
+    ("se", "se_checked", "step1_complete", "se_question"),
+    ("h0", "h0_checked", "h0_correct", "h0_question"),
+    ("h1", "h1_checked", "h1_correct", "h1_question"),
+    ("coffee_h1", "coffee_h1_checked", "coffee_h1_correct", "coffee_h1"),
+    ("z_exploration", "z_exploration_checked", "z_exploration_correct",
+     "z_exploration_answer"),
+    ("z_transfer", "z_transfer_checked", "z_transfer_correct",
+     "z_transfer"),
+    ("coffee_z", "coffee_z_checked", "coffee_z_correct", "coffee_z"),
+    ("coffee_tail", "coffee_tail_checked", "coffee_tail_correct",
+     "coffee_tail"),
+    ("pvalue_reflection", "pvalue_reflection_checked",
+     "pvalue_reflection_correct", "pvalue_reflection"),
+    ("decision", "decision_checked", "decision_correct",
+     "decision_question"),
+    ("decision2", "decision2_checked", "decision2_correct", "decision2"),
+    ("type1", "type1_checked", "type1_correct", "type1_question"),
+    ("type2", "type2_checked", "type2_correct", "type2_question"),
+    ("med_error", "med_error_checked", "med_error_correct", "med_error"),
+    ("power", "power_checked", "power_correct", "power_question"),
+)
+
+
+def log_event(*fields):
+    """Add [time, event, details...] to this participant's event log."""
+    study_data().setdefault("events", []).append([now_iso(), *fields])
+
+
+def track_activity():
+    """Log what changed since the last run: step, checks, hints, F1-F3.
+
+    Called at the start and end of every run. Compares session_state with
+    a snapshot, so the lesson code itself needs no logging calls.
+    """
+    if "study" not in st.session_state:
+        return
+    seen = study_data().setdefault("_seen", {})
+
+    step = st.session_state.get("step", 0)
+    if seen.get("step") != step:
+        log_event("step", STEP_RENDERERS[step][0])
+        seen["step"] = step
+
+    for check_id, checked_key, correct_key, answer_key in LESSON_CHECKS:
+        checked = bool(st.session_state.get(checked_key))
+        if checked and not seen.get(checked_key):
+            log_event("check", check_id, st.session_state.get(answer_key),
+                      bool(st.session_state.get(correct_key)))
+        seen[checked_key] = checked
+
+    hints = st.session_state.get("hint_number", 0)
+    if hints > seen.get("hints", 0):
+        log_event("hint", hints)
+    seen["hints"] = hints
+
+    for prompt_id, state in st.session_state.get("free_text", {}).items():
+        stage = state.get("stage")
+        if seen.get(f"{prompt_id}_stage") != stage:
+            log_event("free_text", prompt_id, stage)
+            seen[f"{prompt_id}_stage"] = stage
+        chat = state.get("chat", [])
+        for message in chat[seen.get(f"{prompt_id}_chat", 1):]:
+            log_event("chat", prompt_id, message["role"])
+        seen[f"{prompt_id}_chat"] = max(len(chat), 1)
+
+
+def app_version():
+    """Short git commit of the running code (or "unknown")."""
+    try:
+        import subprocess
+        return subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"],
+            capture_output=True, text=True, timeout=5,
+            cwd=os.path.dirname(os.path.abspath(__file__)),
+        ).stdout.strip() or "unknown"
+    except Exception:
+        return "unknown"
+
+
+@st.cache_resource(show_spinner=False)
+def get_log_sheet():
+    """Open the study sheet once per server process."""
+    import gspread
+    client = gspread.service_account_from_dict(
+        dict(st.secrets["gcp_service_account"])
+    )
+    return client.open_by_key(st.secrets["SHEET_KEY"])
+
+
+def cell_text(value):
+    """Lists and dicts as JSON; long text cut to the cell limit."""
+    if value is None:
+        return ""
+    if not isinstance(value, (str, int, float, bool)):
+        value = json.dumps(value, ensure_ascii=False)
+    if isinstance(value, str) and len(value) > SHEETS_CELL_LIMIT:
+        value = value[:SHEETS_CELL_LIMIT] + " [TRUNCATED]"
+    return value
+
+
+def append_row(tab, row):
+    """Append `row` (dict) under the matching headers, adding new ones."""
+    import gspread
+    sheet = get_log_sheet()
+    try:
+        worksheet = sheet.worksheet(tab)
+    except gspread.WorksheetNotFound:
+        worksheet = sheet.add_worksheet(tab, rows=100, cols=len(row))
+    header = worksheet.row_values(1)
+    new_columns = [key for key in row if key not in header]
+    if new_columns:
+        header += new_columns
+        if len(header) > worksheet.col_count:
+            worksheet.add_cols(len(header) - worksheet.col_count)
+        worksheet.update([header], "A1")
+    # RAW: an answer such as "=0.05" is stored as text, not as a formula.
+    worksheet.append_row([cell_text(row.get(key)) for key in header],
+                         value_input_option="RAW")
+
+
+def save_row(tab, row):
+    """Save one row; never raises and shows nothing to participants."""
+    error = None
+    for attempt in range(2):
+        try:
+            with st.spinner("Saving..."):
+                append_row(tab, row)
+            return True
+        except Exception as caught:
+            error = caught
+            if attempt == 0:
+                time.sleep(1)
+    # Backup copy in the Streamlit Cloud logs (visible to the app owner).
+    print(f"[STUDY-LOG] could not save to '{tab}' "
+          f"({type(error).__name__}: {str(error)[:200]}). Row: "
+          + json.dumps(row, ensure_ascii=False, default=str),
+          file=sys.stderr, flush=True)
+    if is_dev_mode():
+        st.toast(f"DEV: saving to '{tab}' failed ({type(error).__name__})")
+    return False
+
+
+def base_row():
+    """Fields shared by the start and end rows."""
+    study = st.session_state.study
+    data = study_data()
+    return {
+        "saved_at": now_iso(),
+        "participant_id": study["participant_id"],
+        "condition": study["condition"],
+        "form_order": study["form_order"],
+        "screening": data.get("screening"),
+        "consent_time": data.get("consent", {}).get("time"),
+        "session_uid": data.setdefault("session_uid", uuid.uuid4().hex[:8]),
+        "dev_mode": is_dev_mode(),
+        "app_version": app_version(),
+    }
+
+
+def minutes_between(start, end):
+    """Minutes between two ISO times, or None."""
+    try:
+        delta = (datetime.fromisoformat(end)
+                 - datetime.fromisoformat(start))
+        return round(delta.total_seconds() / 60, 1)
+    except (TypeError, ValueError):
+        return None
+
+
+def save_end_row():
+    """Everything for this participant, in one row of tab "completes"."""
+    track_activity()
+    data = study_data()
+    row = base_row()
+
+    for test_name, prefix in (("pretest", "pre"), ("posttest", "post")):
+        for key, value in data.get(test_name, {}).items():
+            row[f"{prefix}_{key}"] = value
+
+    free_text = st.session_state.get("free_text", {})
+    for prompt_id in FREE_TEXT_PROMPTS:
+        state = free_text.get(prompt_id, {})
+        chat = state.get("chat", [])
+        row[f"{prompt_id}_first"] = state.get("first", "")
+        row[f"{prompt_id}_revised"] = state.get("revised", "")
+        row[f"{prompt_id}_n_replies"] = max(
+            0, sum(m["role"] == "user" for m in chat) - 1)
+        row[f"{prompt_id}_labels"] = [
+            m.get("label") for m in chat if m["role"] == "assistant"]
+        row[f"{prompt_id}_chat"] = chat
+
+    row["final_work"] = st.session_state.get("final_work_saved", "")
+    row["hints_used"] = st.session_state.get("hint_number", 0)
+
+    events = data.get("events", [])
+    step_times = {}
+    for event in events:
+        if event[1] == "step":
+            step_times.setdefault(event[2], event[0])
+    row["lesson_minutes"] = minutes_between(
+        step_times.get(STEP_RENDERERS[lesson_start_index()][0]),
+        step_times.get("Post-test"))
+    row["total_minutes"] = minutes_between(row["consent_time"],
+                                           row["saved_at"])
+    row["n_restarts"] = sum(event[1] == "restart" for event in events)
+    row["n_llm_errors"] = sum(event[1] == "llm_error" for event in events)
+    row["free_text_before_restart"] = data.get("free_text_before_restart",
+                                               [])
+    row["events"] = events
+    save_row(END_TAB, row)
+
+
 def render_consent_step():
     """Information sheet, consent and screening question."""
     st.title("Welcome")
+    st.info("Please do it in one go and don't refresh or close this page.")
     st.markdown(INFO_SHEET)
 
     data = study_data()
@@ -962,6 +1203,7 @@ def render_consent_step():
         else:
             data["consent"] = {"agreed": True, "time": now_iso()}
             data["screening"] = screening
+            save_row(START_TAB, base_row())
             st.session_state.step += 1
             st.rerun()
 
@@ -1067,6 +1309,8 @@ def render_test(test_name, form_letter, post_only):
             "o3": extra["o3"].strip(),
         })
     data[test_name] = answers
+    if test_name == "posttest":
+        save_end_row()
     st.session_state.step += 1
     st.rerun()
 
@@ -3541,6 +3785,7 @@ def render_final_challenge():
     )
 
     if check_work:
+        log_event("check_work", student_work)
 
         if not student_work.strip():
 
@@ -4027,6 +4272,8 @@ initialize_session_state()
 render_dev_step_jumper()
 render_progress()
 render_review_banner()
+track_activity()
 _, render_current_step = STEP_RENDERERS[st.session_state.step]
 st.session_state.learning_sections = []
 render_current_step()
+track_activity()
