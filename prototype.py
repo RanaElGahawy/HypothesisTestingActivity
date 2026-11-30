@@ -805,7 +805,7 @@ You may learn something about p-values and help improve a learning tool.
 - You can *stop at any time* without giving a reason and without any
   consequence.
 - You can ask us to *delete your data* by giving us your code, **until
-  30 November 2026**. After that, the list linking codes to names is
+  14 December 2026**. After that, the list linking codes to names is
   deleted and individual data can no longer be removed.
 - You can ask us any question before, during or after the study.
 
@@ -816,7 +816,7 @@ omar.idrissikaitouni@epfl.ch, Rana El Gahawy - rana.elgahawy@epfl.ch
 - you have read this information sheet and had the opportunity to ask
   questions;
 - you understand that participation is voluntary and that you can withdraw
-  or have your data deleted until 30 November 2026;
+  or have your data deleted until 14 December 2026;
 - you agree that your coded answers may be used for this project;
 - you will not use AI tools, notes or the web during the session;
 - you are 18 or older.
@@ -1722,9 +1722,9 @@ def render_data_step():
             "Those 100 flips are:",
             [
                 "The population",
-                "A sample",
                 "A parameter",
-                "A hypothesis"
+                "A hypothesis",
+                "A sample"
             ],
             index=None,
             key="sample_question",
@@ -1995,9 +1995,9 @@ def render_data_step():
                 se_question = st.radio(
                     "As the sample size increases, what happens to the standard error?",
                     [
+                        "It stays the same",
                         "It increases",
-                        "It decreases",
-                        "It stays the same"
+                        "It decreases"
                     ],
                     index=None,
                     key="se_question",
@@ -2089,10 +2089,10 @@ def render_hypotheses_step():
         h0 = st.radio(
             "What should H₀ be?",
             [
-                "π = 0.5",
-                "π ≠ 0.5",
                 "π > 0.5",
-                "π < 0.5"
+                "π < 0.5",
+                "π = 0.5",
+                "π ≠ 0.5"
             ],
             index=None,
             key="h0_question",
@@ -2149,10 +2149,10 @@ def render_hypotheses_step():
             h1 = st.radio(
                 "What should H₁ be?",
                 [
-                    "π = 0.5",
-                    "π ≠ 0.5",
                     "π > 0.5",
-                    "π < 0.5"
+                    "π < 0.5",
+                    "π = 0.5",
+                    "π ≠ 0.5"
                 ],
                 index=None,
                 key="h1_question",
@@ -2249,10 +2249,10 @@ def render_hypotheses_step():
             coffee_h1 = st.radio(
                 "Which alternative hypothesis is correct?",
                 [
-                    "H₁: μ = 250",
-                    "H₁: μ ≠ 250",
                     "H₁: μ < 250",
-                    "H₁: μ > 250"
+                    "H₁: μ > 250",
+                    "H₁: μ ≠ 250",
+                    "H₁: μ = 250"
                 ],
                 index=None,
                 key="coffee_h1",
@@ -2392,8 +2392,8 @@ def render_test_statistic_step():
             "What happens as the observed proportion moves farther from 0.50?",
             [
                 "The Z-score always becomes positive",
-                "The absolute Z-score increases",
-                "The Z-score moves closer to zero"
+                "The Z-score moves closer to zero",
+                "The absolute Z-score increases"
             ],
             index=None,
             key="z_exploration_answer",
@@ -2851,9 +2851,9 @@ def render_pvalue_step():
                     "Since H₁: μ < 250, which probability gives the p-value?",
                     [
                         "P(Z ≥ -3)",
-                        "P(Z ≤ -3)",
                         "2P(Z ≤ -3)",
-                        "P(-3 ≤ Z ≤ 3)"
+                        "P(-3 ≤ Z ≤ 3)",
+                        "P(Z ≤ -3)"
                     ],
                     index=None,
                     key="coffee_tail",
@@ -3168,9 +3168,9 @@ def render_significance_step():
             decision2 = st.radio(
                 "What should we conclude now?",
                 [
+                    "Accept H₀",
                     "Reject H₀",
-                    "Fail to reject H₀",
-                    "Accept H₀"
+                    "Fail to reject H₀"
                 ],
                 index=None,
                 key="decision2",
