@@ -216,6 +216,8 @@ FORM_ORDERS = ("AB", "BA")
 # The Step 8 AI feedback is switched off: Step 8 must be identical in both
 # versions (rule-based check), so that only F1-F3 differ between them.
 FINAL_CHALLENGE_AI_FEEDBACK = False
+# Power question at the end of step 6; hidden for the study to shorten it.
+SHOW_POWER = False
 
 
 def is_dev_mode():
@@ -770,10 +772,10 @@ helps us understand how students learn this topic. No prior knowledge of
 statistics is needed.
 
 *What will you do?* You will complete, alone and in one sitting, about
-*40–45 minutes* of activities in this browser window:
+*about 35 minutes* of activities in this browser window:
 
 1. A pre-test (about 6 min).
-2. An interactive lesson (about 25 min) in which you answer questions in
+2. An interactive lesson (about 20 min) in which you answer questions in
    your own words and receive feedback. Depending on your version, **the
    feedback may be written by an AI language model**.
 3. A post-test and a short questionnaire with a few open questions
@@ -3264,7 +3266,7 @@ def render_threshold_step():
 
 
 def render_errors_step():
-    """Render step 6 (errors and power) and its answer checks."""
+    """Render step 6 (errors, plus power if SHOW_POWER) and its checks."""
 
     st.title(
         "Step 6: What if our decision is wrong?"
@@ -3545,10 +3547,11 @@ def render_errors_step():
                     )
 
     # --------------------------------------------------------
-    # Statistical power (former Step 7, trimmed to one MCQ)
+    # Statistical power (former Step 7, trimmed to one MCQ).
+    # Hidden for the study to shorten the session (SHOW_POWER below).
     # --------------------------------------------------------
 
-    if st.session_state.get(
+    if SHOW_POWER and st.session_state.get(
         "med_error_correct"
     ):
 
@@ -3630,7 +3633,7 @@ def render_errors_step():
 
     navigation_buttons(
         show_continue=st.session_state.get(
-            "power_correct",
+            "power_correct" if SHOW_POWER else "med_error_correct",
             False
         )
     )
@@ -4185,15 +4188,16 @@ STEP_RENDERERS = (
     ("p-value", render_pvalue_step),
     ("Decision", render_significance_step),
     ("Threshold", render_threshold_step),
-    ("Errors & power", render_errors_step),
-    ("Final challenge", render_final_challenge),
+    ("Errors", render_errors_step),
+    # Cut for the study to shorten the session; code kept above.
+    # ("Final challenge", render_final_challenge),
     ("Post-test", render_posttest_step),
     ("End", render_end_step),
 )
 
 # Number shown to learners for each entry of STEP_RENDERERS:
 # "" = lesson introduction, None = study screen (no lesson progress bar).
-STEP_NUMBERS = (None, None, "", "1", "2", "3", "4", "5", "5b", "6", "7",
+STEP_NUMBERS = (None, None, "", "1", "2", "3", "4", "5", "5b", "6",
                 None, None)
 assert len(STEP_NUMBERS) == len(STEP_RENDERERS)
 
