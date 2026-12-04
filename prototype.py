@@ -772,10 +772,10 @@ helps us understand how students learn this topic. No prior knowledge of
 statistics is needed.
 
 *What will you do?* You will complete, alone and in one sitting, about
-*about 35 minutes* of activities in this browser window:
+*about 30 minutes* of activities in this browser window:
 
 1. A pre-test (about 6 min).
-2. An interactive lesson (about 20 min) in which you answer questions in
+2. An interactive lesson (about 15 min) in which you answer questions in
    your own words and receive feedback. Depending on your version, **the
    feedback may be written by an AI language model**.
 3. A post-test and a short questionnaire with a few open questions
