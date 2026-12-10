@@ -1,3 +1,9 @@
 [theme]
 base = "dark"
 primaryColor = "#15803D"
+
+[server]
+# Keep a participant's session for 2 h if the connection drops (tab in the
+# background, laptop asleep, Wi-Fi blip). Default 120 s sent people back
+# to the consent screen and lost their answers.
+disconnectedSessionTTL = 7200
