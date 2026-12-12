@@ -5,3 +5,4 @@
 # Participant data and ratings: never commit (private storage only)
 *.csv
 __pycache__/
+*.xlsx
