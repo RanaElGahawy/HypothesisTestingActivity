@@ -1,0 +1,208 @@
+type,rater,item_id,pid,field,score,codes_first,codes_revised,flags,note,saved_at
+F1-F3,claude,b5d0c1,P01,F1,,NO_EXTREME,NO_EXTREME,,,2026-12-12T18:12:56
+F1-F3,claude,04497d,P01,F2,,NO_CONDITION,NO_CONDITION,,wrong value ~1% ignored (number rule),2026-12-12T18:12:56
+F1-F3,claude,2ebb31,P01,F3,,HARD_THRESHOLD,HARD_THRESHOLD,,,2026-12-12T18:12:56
+F1-F3,claude,cbc88a,P04,F1,,CORRECT,CORRECT,,,2026-12-12T18:12:56
+F1-F3,claude,3129b1,P04,F2,,CORRECT,CORRECT,,,2026-12-12T18:12:56
+F1-F3,claude,212a65,P04,F3,,CORRECT,CORRECT,,sentence cut off,2026-12-12T18:12:56
+F1-F3,claude,ad66d3,P06,F1,,OTHER_ERROR,OTHER_ERROR,"Revision answers the tutor/follow-up, not the prompt",first gives conclusion only; rev 'H0 is true',2026-12-12T18:12:56
+F1-F3,claude,ca7808,P06,F2,,OTHER_ERROR,NO_CONDITION,,first gives conclusion only; rev 'by chance' = vague condition,2026-12-12T18:12:56
+F1-F3,matteo,ca7808,P06,F2,,OTHER_ERROR,NO_CONDITION,,,2026-12-12T18:03:50
+F1-F3,claude,cec35c,P06,F3,,HARD_THRESHOLD,CORRECT,,,2026-12-12T18:12:56
+F1-F3,claude,9a8407,P10,F1,,NO_EXTREME,CORRECT,,rev 'such an extreme' without 'or more',2026-12-12T18:12:56
+F1-F3,claude,83e6ed,P10,F2,,OTHER_ERROR,CORRECT,Revision is (near) copy of the model answer,first decision only; rev reuses explanation wording,2026-12-12T18:12:56
+F1-F3,claude,5a8221,P10,F3,,CORRECT,CORRECT,,,2026-12-12T18:12:56
+F1-F3,claude,94063e,P11,F1,,NO_CONDITION;NO_EXTREME,NO_CONDITION,,,2026-12-12T18:12:56
+F1-F3,claude,131d3a,P11,F2,,CORRECT,CORRECT,,,2026-12-12T18:12:56
+F1-F3,claude,7e4e3a,P11,F3,,CORRECT,CORRECT,,,2026-12-12T18:12:56
+F1-F3,claude,d53dfd,P12,F1,,NO_CONDITION,NO_CONDITION,,,2026-12-12T18:12:56
+F1-F3,claude,e2d652,P12,F2,,CORRECT,CORRECT,,,2026-12-12T18:12:56
+F1-F3,claude,a72b9f,P12,F3,,CORRECT,CORRECT,,,2026-12-12T18:12:56
+F1-F3,claude,2b9e8a,P13,F1,,NO_ANSWER,NO_ANSWER,,,2026-12-12T18:12:56
+F1-F3,claude,590073,P13,F2,,NO_ANSWER,NO_ANSWER,,,2026-12-12T18:12:56
+F1-F3,claude,0f2745,P13,F3,,NO_ANSWER,NO_ANSWER,,,2026-12-12T18:12:56
+F1-F3,claude,469e5f,P14,F1,,NO_CONDITION;NO_EXTREME,NO_EXTREME,,first very vague; rev 'this sample' = exactly,2026-12-12T18:12:56
+F1-F3,claude,be9dc3,P14,F2,,NO_EXTREME,NO_EXTREME,,exactly 244 ml,2026-12-12T18:12:56
+F1-F3,claude,fc512b,P14,F3,,HARD_THRESHOLD,CORRECT,,,2026-12-12T18:12:56
+F1-F3,claude,84dbc7,P16,F1,,NO_CONDITION,NO_CONDITION,,vague 'values far from the fair',2026-12-12T18:12:56
+F1-F3,claude,92cb33,P16,F2,,OTHER_ERROR,OTHER_ERROR,,"decision only, no meaning of p",2026-12-12T18:12:56
+F1-F3,claude,3db9d3,P16,F3,,HARD_THRESHOLD,HARD_THRESHOLD,,,2026-12-12T18:12:56
+F1-F3,claude,4f182b,P20,F1,,NO_CONDITION;NO_EXTREME,CORRECT,,wrong value 46% ignored (number rule),2026-12-12T18:12:56
+F1-F3,claude,12ad79,P20,F2,,OTHER_ERROR,OTHER_ERROR,,wrong event: P(machine pours <250) instead of sample mean <=244,2026-12-12T18:12:56
+F1-F3,claude,cfe096,P20,F3,,CORRECT,CORRECT,,,2026-12-12T18:12:56
+F1-F3,claude,05a7d5,P23,F1,,CORRECT,CORRECT,,,2026-12-12T18:12:56
+F1-F3,claude,8ac049,P23,F2,,CORRECT,CORRECT,,,2026-12-12T18:12:56
+F1-F3,claude,ff195a,P23,F3,,CORRECT,CORRECT,,,2026-12-12T18:12:56
+F1-F3,claude,5513aa,P24,F1,,NO_EXTREME,CORRECT,,rev '60 or more' = one tail only,2026-12-12T18:12:56
+F1-F3,claude,4a3c73,P24,F2,,CORRECT,CORRECT,,wrong value 1.3% treated as typo (number rule); 'H0 is false' overclaim,2026-12-12T18:12:56
+F1-F3,claude,228b85,P24,F3,,CORRECT,CORRECT,,'Not really' with no reason given,2026-12-12T18:12:56
+F1-F3,claude,e3b2f3,P29,F1,,NO_ANSWER,OTHER_ERROR,,rev too vague ('under the assumption'),2026-12-12T18:12:56
+F1-F3,claude,8ce449,P29,F2,,CORRECT,OTHER_ERROR,"Revision answers the tutor/follow-up, not the prompt",rev answers the p = 0.20 follow-up,2026-12-12T18:12:56
+F1-F3,claude,ca60d0,P29,F3,,CORRECT,OTHER_ERROR,"Revision answers the tutor/follow-up, not the prompt",,2026-12-12T18:12:56
+F1-F3,claude,4dbc2b,P30,F1,,CHANCE,CORRECT,,,2026-12-12T18:12:56
+F1-F3,claude,79a367,P30,F2,,CORRECT,CORRECT,,wrong value 1.35% treated as typo (number rule),2026-12-12T18:12:56
+F1-F3,claude,df4bb8,P30,F3,,HARD_THRESHOLD,CORRECT,,,2026-12-12T18:12:56
+F1-F3,claude,c2ae5d,P34,F1,,NO_CONDITION;NO_EXTREME,CORRECT,,,2026-12-12T18:12:56
+F1-F3,claude,3bccf3,P34,F2,,OTHER_ERROR,OTHER_ERROR,,"decision only, no meaning of p",2026-12-12T18:12:56
+F1-F3,claude,cb24c6,P34,F3,,CORRECT,CORRECT,,,2026-12-12T18:12:56
+F1-F3,claude,739db8,P35,F1,,NO_EXTREME,NO_EXTREME,,,2026-12-12T18:12:56
+F1-F3,claude,b46bec,P35,F2,,NO_CONDITION,CORRECT,,,2026-12-12T18:12:56
+F1-F3,claude,e2526b,P35,F3,,CORRECT,CORRECT,,,2026-12-12T18:12:56
+O1-O3 theme,matteo,d449c3,P01,o1,,,,,Link to Z and visuals,2026-12-12T18:29:53
+O1-O3 theme,matteo,18a147,P01,o2,,,,,Not stuck,2026-12-12T18:35:06
+O1-O3 theme,matteo,0691aa,P01,o3,,,,,Feedback,2026-12-12T18:44:18
+O1-O3 theme,matteo,60041c,P04,o1,,,,,example of similar results,2026-12-12T18:25:54
+O1-O3 theme,matteo,ab4d38,P04,o2,,,,,Decision language and the threshold -> Re-read the lesson or explanation,2026-12-12T18:37:49
+O1-O3 theme,matteo,63d67c,P04,o3,,,,,Kept because already right,2026-12-12T18:45:06
+O1-O3 theme,matteo,9ac239,P06,o1,,,,,Link to Z and visuals,2026-12-12T18:29:45
+O1-O3 theme,matteo,6af141,P06,o2,,,,,Decision language and the threshold -> Re-read the lesson or explanation,2026-12-12T18:37:45
+O1-O3 theme,matteo,fcb5f3,P06,o3,,,,,Own reflection or clearer wording,2026-12-12T18:44:54
+O1-O3 theme,matteo,9ed108,P10,o1,,,,,Concrete examples,2026-12-12T18:29:30
+O1-O3 theme,matteo,68ea54,P10,o2,,,,,Pre-test hard before the lesson -> Looked at other questions,2026-12-12T18:39:30
+O1-O3 theme,matteo,4bac85,P10,o3,,,,,Design issue with the revision step,2026-12-12T18:45:26
+O1-O3 theme,matteo,b41edf,P11,o1,,,,,Concrete examples,2026-12-12T18:29:25
+O1-O3 theme,matteo,2e8dcc,P11,o2,,,,,The meaning of p -> Asked for explanation,2026-12-12T18:38:04
+O1-O3 theme,matteo,bd819b,P11,o3,,,,,Feedback,2026-12-12T18:44:28
+O1-O3 theme,matteo,83ae16,P12,o1,,,,,Concrete examples,2026-12-12T18:29:35
+O1-O3 theme,matteo,31bb6d,P12,o2,,,,,The meaning of p,2026-12-12T18:35:39
+O1-O3 theme,matteo,6c5d83,P12,o3,,,,,Understanding the concept,2026-12-12T18:45:45
+O1-O3 theme,matteo,e4c875,P13,o1,,,,,none,2026-12-12T18:26:34
+O1-O3 theme,matteo,968f65,P13,o2,,,,,No answer or unclear,2026-12-12T18:36:35
+O1-O3 theme,matteo,80a473,P14,o1,,,,,Link to Z and visuals,2026-12-12T18:29:50
+O1-O3 theme,matteo,3d8b8f,P14,o2,,,,,No answer or unclear,2026-12-12T18:36:33
+O1-O3 theme,matteo,52facc,P14,o3,,,,,Feedback,2026-12-12T18:44:27
+O1-O3 theme,matteo,35e077,P16,o1,,,,,Concrete examples,2026-12-12T18:29:27
+O1-O3 theme,matteo,281570,P16,o2,,,,,The meaning of p -> Re-read the lesson or explanation,2026-12-12T18:37:29
+O1-O3 theme,matteo,8874d2,P16,o3,,,,,Understanding the concept,2026-12-12T18:45:52
+O1-O3 theme,matteo,c9c859,P20,o1,,,,,Concrete examples,2026-12-12T18:29:32
+O1-O3 theme,matteo,c461f1,P20,o2,,,,,Not stuck,2026-12-12T18:35:04
+O1-O3 theme,matteo,6b98ee,P20,o3,,,,,Copying without understanding,2026-12-12T18:45:18
+O1-O3 theme,matteo,10e2a7,P23,o1,,,,,Explanations and practice,2026-12-12T18:30:11
+O1-O3 theme,matteo,34a49c,P23,o2,,,,,Not stuck,2026-12-12T18:36:51
+O1-O3 theme,matteo,c919bf,P23,o3,,,,,Explanations,2026-12-12T18:40:35
+O1-O3 theme,matteo,babbc3,P24,o1,,,,,Concrete examples,2026-12-12T18:29:34
+O1-O3 theme,matteo,b1f055,P24,o2,,,,,Pre-test hard before the lesson,2026-12-12T18:36:17
+O1-O3 theme,matteo,20b8f6,P24,o3,,,,,Explanations,2026-12-12T18:44:40
+O1-O3 theme,matteo,6ecf4f,P29,o1,,,,,Concrete examples,2026-12-12T18:29:26
+O1-O3 theme,matteo,4a97d7,P29,o2,,,,,No answer or unclear -> Guessed until right,2026-12-12T18:38:34
+O1-O3 theme,matteo,75bd66,P29,o3,,,,,Explanations,2026-12-12T18:44:39
+O1-O3 theme,matteo,a82807,P30,o1,,,,,The lesson as a whole,2026-12-12T18:30:24
+O1-O3 theme,matteo,56318b,P30,o2,,,,,Not stuck,2026-12-12T18:35:00
+O1-O3 theme,matteo,d58993,P30,o3,,,,,Feedback,2026-12-12T18:44:24
+O1-O3 theme,matteo,fa092a,P34,o1,,,,,The lesson as a whole,2026-12-12T18:30:22
+O1-O3 theme,matteo,b8575e,P34,o2,,,,,No answer or unclear -> Outside notes,2026-12-12T18:39:03
+O1-O3 theme,matteo,46f388,P34,o3,,,,,Own reflection or clearer wording,2026-12-12T18:44:55
+O1-O3 theme,matteo,ce23d5,P35,o1,,,,,Explanations and practice,2026-12-12T18:30:09
+O1-O3 theme,matteo,f969af,P35,o2,,,,,No answer or unclear,2026-12-12T18:36:30
+test,matteo,38f077,P01,post_q1,2,,,,,2026-12-12T16:26:15
+test,matteo,3f1ddd,P01,post_q3,1,,,,,2026-12-12T16:01:58
+test,matteo,17bcc9,P01,post_q4,1,,,,,2026-12-12T16:21:31
+test,matteo,4d8850,P01,post_q5,2,,,,,2026-12-12T16:21:23
+test,matteo,bc92e4,P01,pre_q1,2,,,,,2026-12-12T16:01:24
+test,matteo,000424,P01,pre_q3,0,,,,,2026-12-12T16:25:09
+test,matteo,6247da,P01,pre_q4,1,,,,,2026-12-12T15:58:33
+test,matteo,bb870c,P04,post_q1,2,,,,,2026-12-12T15:53:59
+test,matteo,adbc36,P04,post_q3,2,,,,,2026-12-12T15:47:05
+test,matteo,36ab6f,P04,post_q4,2,,,,,2026-12-12T16:21:38
+test,matteo,ea66ad,P04,post_q5,2,,,,,2026-12-12T15:50:45
+test,matteo,ea23ba,P04,pre_q1,0,,,,,2026-12-12T16:19:44
+test,matteo,dfae5d,P04,pre_q3,0,,,,,2026-12-12T15:53:23
+test,matteo,97302c,P04,pre_q4,1,,,,,2026-12-12T15:58:47
+test,matteo,882580,P06,post_q1,0,,,,,2026-12-12T16:19:16
+test,matteo,a3895f,P06,post_q3,1,,,,,2026-12-12T16:03:45
+test,matteo,ec51df,P06,post_q4,2,,,,,2026-12-12T15:57:30
+test,matteo,aedc15,P06,post_q5,0,,,,,2026-12-12T15:56:16
+test,matteo,fec93b,P06,pre_q1,2,,,,,2026-12-12T16:24:21
+test,matteo,b29c56,P06,pre_q3,0,,,,,2026-12-12T16:21:01
+test,matteo,2d49e2,P06,pre_q4,2,,,,,2026-12-12T15:58:28
+test,matteo,42e251,P10,post_q1,2,,,,,2026-12-12T16:20:03
+test,matteo,7dfbe1,P10,post_q3,2,,,,,2026-12-12T15:55:45
+test,matteo,bcad9c,P10,post_q4,2,,,,,2026-12-12T15:58:06
+test,matteo,29790d,P10,post_q5,0,,,,,2026-12-12T16:23:39
+test,matteo,027924,P10,pre_q1,1,,,,,2026-12-12T16:00:06
+test,matteo,29c003,P10,pre_q3,1,,,,,2026-12-12T16:00:24
+test,matteo,845d9b,P10,pre_q4,1,,,,,2026-12-12T16:23:02
+test,matteo,244d20,P11,post_q1,2,,,,,2026-12-12T15:48:19
+test,matteo,30b386,P11,post_q3,1,,,,,2026-12-12T15:47:35
+test,matteo,191558,P11,post_q4,2,,,,,2026-12-12T16:18:33
+test,matteo,049fb4,P11,post_q5,2,,,,,2026-12-12T16:17:26
+test,matteo,52050d,P11,pre_q1,0,,,,,2026-12-12T16:03:12
+test,matteo,eba3db,P11,pre_q3,0,,,,,2026-12-12T16:17:14
+test,matteo,813066,P11,pre_q4,0,,,,,2026-12-12T16:23:12
+test,matteo,f7d47f,P12,post_q1,2,,,,,2026-12-12T16:11:19
+test,matteo,c7583b,P12,post_q3,2,,,,,2026-12-12T15:49:38
+test,matteo,3b2f26,P12,post_q4,2,,,,,2026-12-12T16:21:47
+test,matteo,5b563d,P12,post_q5,2,,,,,2026-12-12T16:25:57
+test,matteo,4d5dc4,P12,pre_q1,0,,,,,2026-12-12T16:00:53
+test,matteo,059cc4,P12,pre_q3,2,,,,,2026-12-12T16:21:51
+test,matteo,8cb393,P12,pre_q4,1,,,,,2026-12-12T15:53:35
+test,matteo,4a2c0a,P13,post_q1,1,,,,,2026-12-12T16:25:43
+test,matteo,320328,P13,post_q3,2,,,,,2026-12-12T16:25:31
+test,matteo,068b18,P13,post_q4,0,,,,,2026-12-12T16:25:15
+test,matteo,678281,P13,post_q5,2,,,,,2026-12-12T16:26:36
+test,matteo,6be5b9,P13,pre_q1,0,,,,,2026-12-12T16:03:37
+test,matteo,04e8f3,P13,pre_q3,0,,,,,2026-12-12T15:54:20
+test,matteo,fb47b9,P13,pre_q4,0,,,,,2026-12-12T15:55:29
+test,matteo,921074,P14,post_q1,0,,,,,2026-12-12T16:14:57
+test,matteo,93a66a,P14,post_q3,1,,,,,2026-12-12T15:54:17
+test,matteo,b12af6,P14,post_q4,0,,,,,2026-12-12T16:23:10
+test,matteo,3dadcf,P14,post_q5,0,,,,,2026-12-12T15:49:19
+test,matteo,4faca4,P14,pre_q1,0,,,,,2026-12-12T16:16:37
+test,matteo,cb3e79,P14,pre_q3,1,,,,,2026-12-12T16:03:08
+test,matteo,387723,P14,pre_q4,0,,,,,2026-12-12T16:00:38
+test,matteo,0d558b,P16,post_q1,0,,,,,2026-12-12T16:19:21
+test,matteo,6bfc2f,P16,post_q3,0,,,,,2026-12-12T15:55:56
+test,matteo,2b599b,P16,post_q4,0,,,,,2026-12-12T16:17:57
+test,matteo,e2a2d0,P16,post_q5,0,,,,,2026-12-12T16:02:45
+test,matteo,989c45,P16,pre_q1,0,,,,,2026-12-12T16:02:03
+test,matteo,36e66b,P16,pre_q3,1,,,,,2026-12-12T16:24:03
+test,matteo,113f49,P16,pre_q4,0,,,,,2026-12-12T16:04:32
+test,matteo,f9965b,P20,post_q1,1,,,,,2026-12-12T16:21:12
+test,matteo,3e59a3,P20,post_q3,1,,,,,2026-12-12T16:17:45
+test,matteo,df0f38,P20,post_q4,0,,,,,2026-12-12T16:01:50
+test,matteo,91feb2,P20,post_q5,2,,,,,2026-12-12T16:15:25
+test,matteo,271503,P20,pre_q1,0,,,,,2026-12-12T15:52:54
+test,matteo,b8df5a,P20,pre_q3,0,,,,,2026-12-12T16:25:27
+test,matteo,c0ccb2,P20,pre_q4,0,,,,,2026-12-12T16:03:53
+test,matteo,1883d6,P23,post_q1,2,,,,,2026-12-12T16:02:58
+test,matteo,b4e1e3,P23,post_q3,2,,,,,2026-12-12T15:53:04
+test,matteo,e04377,P23,post_q4,1,,,,,2026-12-12T16:20:51
+test,matteo,525602,P23,post_q5,2,,,,,2026-12-12T16:04:20
+test,matteo,abf088,P23,pre_q1,0,,,,,2026-12-12T15:55:07
+test,matteo,37c7dd,P23,pre_q3,0,,,,,2026-12-12T16:00:33
+test,matteo,1b9abe,P23,pre_q4,0,,,,,2026-12-12T16:25:19
+test,matteo,307852,P24,post_q1,2,,,,,2026-12-12T16:18:14
+test,matteo,47bcb0,P24,post_q3,2,,,,,2026-12-12T16:24:29
+test,matteo,8f8ca4,P24,post_q4,1,,,,,2026-12-12T16:22:53
+test,matteo,2602c0,P24,post_q5,2,,,,,2026-12-12T16:20:35
+test,matteo,498960,P24,pre_q1,1,,,,,2026-12-12T15:51:51
+test,matteo,017b4d,P24,pre_q3,0,,,,,2026-12-12T15:56:04
+test,matteo,12d2aa,P24,pre_q4,0,,,,,2026-12-12T16:03:34
+test,matteo,e35599,P29,post_q1,2,,,,,2026-12-12T16:02:28
+test,matteo,7efed1,P29,post_q3,0,,,,,2026-12-12T15:50:29
+test,matteo,dbd9e0,P29,post_q4,1,,,,,2026-12-12T15:46:43
+test,matteo,80cce9,P29,post_q5,1,,,,,2026-12-12T16:15:31
+test,matteo,ee6a3f,P29,pre_q1,0,,,,,2026-12-12T16:25:33
+test,matteo,d59aba,P29,pre_q3,0,,,,,2026-12-12T15:58:39
+test,matteo,319d04,P29,pre_q4,0,,,,,2026-12-12T15:58:14
+test,matteo,eb6fc3,P30,post_q1,2,,,,,2026-12-12T15:53:13
+test,matteo,74fa85,P30,post_q3,1,,,,,2026-12-12T16:25:22
+test,matteo,226b03,P30,post_q4,2,,,,,2026-12-12T15:57:11
+test,matteo,3fc957,P30,post_q5,2,,,,,2026-12-12T15:53:42
+test,matteo,9b7d9b,P30,pre_q1,0,,,,,2026-12-12T16:03:22
+test,matteo,cbc63f,P30,pre_q3,0,,,,,2026-12-12T16:01:09
+test,matteo,e2633f,P30,pre_q4,1,,,,,2026-12-12T15:54:42
+test,matteo,89eb3c,P34,post_q1,2,,,,,2026-12-12T16:25:07
+test,matteo,2f2310,P34,post_q3,2,,,,,2026-12-12T16:19:02
+test,matteo,dd3ed0,P34,post_q4,2,,,,,2026-12-12T16:01:16
+test,matteo,b7cb87,P34,post_q5,2,,,,,2026-12-12T15:56:25
+test,matteo,7f6136,P34,pre_q1,1,,,,,2026-12-12T15:54:50
+test,matteo,f9a276,P34,pre_q3,0,,,,,2026-12-12T15:56:41
+test,matteo,e33514,P34,pre_q4,2,,,,,2026-12-12T16:23:56
+test,matteo,4f707f,P35,post_q1,2,,,,,2026-12-12T15:57:24
+test,matteo,18c272,P35,post_q3,1,,,,,2026-12-12T16:04:09
+test,matteo,5c5f84,P35,post_q4,2,,,,,2026-12-12T16:22:00
+test,matteo,ca62bc,P35,post_q5,1,,,,,2026-12-12T15:36:03
+test,matteo,fd5aea,P35,pre_q1,0,,,,,2026-12-12T16:00:14
+test,matteo,65babe,P35,pre_q3,1,,,,,2026-12-12T15:54:05
+test,matteo,b5a389,P35,pre_q4,2,,,,,2026-12-12T16:24:46
