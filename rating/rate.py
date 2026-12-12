@@ -22,35 +22,84 @@ DATA = os.path.join(HERE, "completes.csv")
 SEED = 411
 
 # ---------------------------------------------------------------- texts
+# Exact test texts, copied from prototype.py (TEST_FORMS, POST_ONLY).
 FORMS = {
     "A": {
         "scenario": "A company tests a new **button** on its website. Visitors "
                     "who see the new button click it more often than visitors "
                     "who see the old one. The test gives **p = 0.03**.",
         "q1": "What does this p-value mean?",
+        "q2": ["The probability that the new button has no effect (H₀ is "
+               "true) is 3%.",
+               "The probability that the difference in clicks is due to "
+               "chance is 3%.",
+               "If the new button had no effect (H₀ true), a difference in "
+               "clicks at least this large would occur about 3% of the time.",
+               "There is a 97% probability that the new button really gets "
+               "more clicks (H₁ is true)."],
         "q3": "The company repeats the test twice. One replication gives "
-              "**p = 0.038**, the other **p = 0.062**. How different is the "
-              "evidence? (rating 1 = almost the same, 5 = completely "
-              "different, then explain)",
-        "q4": "A colleague gets **p = 0.08** and concludes: *\"p = 0.08, so "
-              "the new button has no effect.\"* Evaluate this claim.",
+              "**p = 0.038**, the other gives **p = 0.062**. How different is "
+              "the evidence from these two replications? *(rating from "
+              "1 = almost the same evidence to 5 = completely different "
+              "evidence, then \"Explain your rating\")*",
+        "q4": "A colleague runs another test and gets **p = 0.08**. They "
+              "conclude: *\"p = 0.08, so the new button has no effect.\"* "
+              "Evaluate this claim.",
     },
     "B": {
         "scenario": "Students using a **new study method** score higher on an "
                     "exam than students who do not use it. The test gives "
                     "**p = 0.02**.",
         "q1": "What does this p-value mean?",
+        "q2": ["The probability that the study method has no effect (H₀ is "
+               "true) is 2%.",
+               "The probability that the difference in scores is due to "
+               "chance is 2%.",
+               "If the study method had no effect (H₀ true), a difference in "
+               "scores at least this large would occur about 2% of the time.",
+               "There is a 98% probability that the study method really "
+               "improves scores (H₁ is true)."],
         "q3": "The study is repeated twice. One replication gives "
-              "**p = 0.042**, the other **p = 0.058**. How different is the "
-              "evidence? (rating 1 = almost the same, 5 = completely "
-              "different, then explain)",
-        "q4": "Another group gets **p = 0.09** and concludes: *\"p = 0.09, so "
-              "the method does not work.\"* Evaluate this claim.",
+              "**p = 0.042**, the other gives **p = 0.058**. How different is "
+              "the evidence from these two replications? *(rating from "
+              "1 = almost the same evidence to 5 = completely different "
+              "evidence, then \"Explain your rating\")*",
+        "q4": "Another group runs the study and gets **p = 0.09**. They "
+              "conclude: *\"p = 0.09, so the method does not work.\"* "
+              "Evaluate this claim.",
     },
 }
 Q5 = ("A news headline says: *\"Study proves green tea lowers stress: only a "
       "4% chance the result is a fluke (p = 0.04).\"* What, if anything, is "
       "wrong with this headline?")
+
+# What a full-mark (2) answer looks like, per question and form.
+IDEAL = {
+    ("q1", "A"): "If the new button had no effect (H₀ true), a difference in "
+                 "clicks at least this large would occur about 3% of the "
+                 "time.",
+    ("q1", "B"): "If the study method had no effect (H₀ true), a difference "
+                 "in scores at least this large would occur about 2% of the "
+                 "time.",
+    ("q3", "A"): "Rating 1–2: almost the same evidence. 0.038 and 0.062 are "
+                 "very close; they only fall on opposite sides of 0.05, which "
+                 "is a convention, not a sharp line.",
+    ("q3", "B"): "Rating 1–2: almost the same evidence. 0.042 and 0.058 are "
+                 "very close; they only fall on opposite sides of 0.05, which "
+                 "is a convention, not a sharp line.",
+    ("q4", "A"): "The claim is wrong. p = 0.08 means we fail to reject H₀ at "
+                 "α = 0.05, i.e. the evidence is not strong enough. That does "
+                 "not show the button has no effect (absence of evidence is "
+                 "not evidence of absence; the test may be too small).",
+    ("q4", "B"): "The claim is wrong. p = 0.09 means we fail to reject H₀ at "
+                 "α = 0.05, i.e. the evidence is not strong enough. That does "
+                 "not show the method does not work (absence of evidence is "
+                 "not evidence of absence; the study may be too small).",
+    ("q5", ""): "p = 0.04 is not the chance that the result is a fluke: it "
+                "means that if green tea had no effect, a result at least "
+                "this extreme would occur about 4% of the time. (Bonus: one "
+                "study with p = 0.04 does not \"prove\" anything.)",
+}
 
 RUBRICS = {
     "q1": {2: "Conditions on H₀ (\"if H₀ is true / no effect\") **and** refers "
@@ -255,18 +304,39 @@ tab_t, tab_f, tab_o, tab_a = st.tabs(
 
 with tab_t:
     item, prev = navigator(tests, "t")
+    q = item["q"]
     left, right = st.columns([3, 2])
     with left:
-        if item["q"] == "q5":
-            st.markdown(f"**Question.** {Q5}")
+        if q == "q5":
+            st.markdown("##### The participant saw this question "
+                        "(end of the post-test only)")
+            with st.container(border=True):
+                st.markdown("**👉 Question 5: YOU ARE GRADING THIS**")
+                st.markdown(Q5)
         else:
             form = FORMS.get(item["form"], FORMS["A"])
+            st.markdown("##### The participant saw this whole test page")
+            st.caption("All four questions share the scenario below. Only the "
+                       "highlighted one is graded here.")
             st.markdown(f"**Scenario.** {form['scenario']}")
-            st.markdown(f"**Question.** {form[item['q']]}")
-        st.markdown("**Answer**")
+            for n, key in enumerate(("q1", "q2", "q3", "q4"), 1):
+                if key == q:
+                    with st.container(border=True):
+                        st.markdown(f"**👉 Question {n}: YOU ARE GRADING "
+                                    f"THIS**")
+                        st.markdown(form[key])
+                elif key == "q2":
+                    st.caption(f"Question {n} (true/false, auto-scored): "
+                               + " / ".join(f"({i + 1}) {t}" for i, t in
+                                            enumerate(form["q2"])))
+                else:
+                    st.caption(f"Question {n}: {form[key]}")
+        st.markdown("##### Participant's answer")
         st.info(item["answer"].strip() or "*(empty)*")
+        st.markdown("##### What a full-mark answer looks like")
+        st.success(IDEAL[(q, item["form"] if q != "q5" else "")])
     with right:
-        st.markdown(f"**Rubric ({item['q'].upper()})**")
+        st.markdown(f"**Rubric (Question {q[1]})**")
         for pts in (2, 1, 0):
             st.markdown(f"- **{pts}**: {RUBRICS[item['q']][pts]}")
         with st.form(f"form_t_{item['id']}"):
@@ -292,16 +362,22 @@ with tab_f:
     codes = ["CORRECT"] + prompt["labels"] + ["OTHER_ERROR", "NO_ANSWER"]
     left, right = st.columns([3, 2])
     with left:
-        st.markdown(f"**{item['field']}.** {prompt['context']}")
-        st.markdown(f"**Question.** {prompt['question']}")
-        st.markdown("**First answer**")
+        st.markdown(f"##### Lesson prompt {item['field']} (during the "
+                    f"lesson, before any feedback)")
+        st.markdown(f"**Situation the participant had just worked on.** "
+                    f"{prompt['context']}")
+        with st.container(border=True):
+            st.markdown(f"**👉 Prompt they answered:** {prompt['question']}")
+        st.caption("They wrote a first answer, got feedback, then wrote one "
+                   "revised answer. Code each of the two answers below.")
+        st.markdown("**First answer** (before feedback)")
         st.info(item["first"].strip() or "*(empty)*")
-        st.markdown("**Revised answer**")
+        st.markdown("**Revised answer** (after feedback)")
         same = item["first"].strip() == item["revised"].strip()
         st.info((item["revised"].strip() or "*(empty)*")
                 + ("\n\n*(identical to first answer)*" if same else ""))
-        with st.expander("Model answer (to judge copying)"):
-            st.write(prompt["model"])
+        st.markdown("##### What a correct answer looks like")
+        st.success(prompt["model"])
     with right:
         st.markdown("**Codes** (pick all that apply)")
         for c in codes:
