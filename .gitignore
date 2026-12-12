@@ -1,3 +1,7 @@
 .streamlit/secrets.toml
 .claude
 .agents
+
+# Participant data and ratings: never commit (private storage only)
+*.csv
+__pycache__/
