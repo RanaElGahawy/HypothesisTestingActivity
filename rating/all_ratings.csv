@@ -215,16 +215,16 @@ test,matteo,47e790,P21,post_q5,2,,,,,2026-12-14T14:42:27
 test,matteo,bd6871,P05,post_q1,2,,,,,2026-12-14T14:42:42
 test,matteo,47c90a,P25,post_q1,0,,,,,2026-12-14T14:43:54
 test,matteo,de9b86,P09,post_q5,1,,,,,2026-12-14T14:44:21
-test,matteo,67d6bf,P25,pre_q1,2,,,,,2026-12-14T14:44:32
+test,matteo,67d6bf,P25,pre_q1,1,,,,conditions on H0 but no 'at least as extreme',2026-12-14T14:44:32
 test,matteo,0e7d0e,P25,post_q3,2,,,,,2026-12-14T14:44:41
 test,matteo,c1dc97,P21,post_q1,2,,,,,2026-12-14T14:44:49
 test,matteo,d8111e,P21,pre_q4,2,,,,,2026-12-14T14:44:57
 test,matteo,4f7def,P05,pre_q1,0,,,,,2026-12-14T14:45:07
-test,matteo,7d8ffe,P09,pre_q4,0,,,,,2026-12-14T14:46:07
+test,matteo,7d8ffe,P09,pre_q4,1,,,,alpha hedge = 1 (agreed rule),2026-12-14T14:46:07
 test,matteo,fb4ff1,P05,pre_q3,0,,,,,2026-12-14T14:46:20
 test,matteo,f2c02f,P05,pre_q4,0,,,,,2026-12-14T14:46:32
 test,matteo,48e762,P25,pre_q3,0,,,,,2026-12-14T14:46:42
-test,matteo,06cb59,P09,post_q4,0,,,,,2026-12-14T14:47:09
+test,matteo,06cb59,P09,post_q4,1,,,,alpha hedge + 'not a real proof it does not work' = 1,2026-12-14T14:47:09
 test,matteo,ef1e77,P09,pre_q1,2,,,,,2026-12-14T14:47:17
 test,matteo,281f15,P09,pre_q3,2,,,,,2026-12-14T14:47:37
 test,matteo,224839,P21,post_q3,2,,,,,2026-12-14T14:47:43
