@@ -206,3 +206,55 @@ test,matteo,ca62bc,P35,post_q5,1,,,,,2026-12-12T15:36:03
 test,matteo,fd5aea,P35,pre_q1,0,,,,,2026-12-12T16:00:14
 test,matteo,65babe,P35,pre_q3,1,,,,,2026-12-12T15:54:05
 test,matteo,b5a389,P35,pre_q4,2,,,,,2026-12-12T16:24:46
+test,matteo,30fdb5,P09,post_q3,0,,,,,2026-12-14T14:33:43
+test,matteo,68e0e3,P21,post_q4,2,,,,,2026-12-14T14:33:54
+test,matteo,9b72a1,P25,post_q4,1,,,,,2026-12-14T14:34:51
+test,matteo,1340dc,P05,post_q3,2,,,,,2026-12-14T14:40:46
+test,matteo,f377eb,P25,post_q5,1,,,,,2026-12-14T14:41:02
+test,matteo,47e790,P21,post_q5,2,,,,,2026-12-14T14:42:27
+test,matteo,bd6871,P05,post_q1,2,,,,,2026-12-14T14:42:42
+test,matteo,47c90a,P25,post_q1,0,,,,,2026-12-14T14:43:54
+test,matteo,de9b86,P09,post_q5,1,,,,,2026-12-14T14:44:21
+test,matteo,67d6bf,P25,pre_q1,2,,,,,2026-12-14T14:44:32
+test,matteo,0e7d0e,P25,post_q3,2,,,,,2026-12-14T14:44:41
+test,matteo,c1dc97,P21,post_q1,2,,,,,2026-12-14T14:44:49
+test,matteo,d8111e,P21,pre_q4,2,,,,,2026-12-14T14:44:57
+test,matteo,4f7def,P05,pre_q1,0,,,,,2026-12-14T14:45:07
+test,matteo,7d8ffe,P09,pre_q4,0,,,,,2026-12-14T14:46:07
+test,matteo,fb4ff1,P05,pre_q3,0,,,,,2026-12-14T14:46:20
+test,matteo,f2c02f,P05,pre_q4,0,,,,,2026-12-14T14:46:32
+test,matteo,48e762,P25,pre_q3,0,,,,,2026-12-14T14:46:42
+test,matteo,06cb59,P09,post_q4,0,,,,,2026-12-14T14:47:09
+test,matteo,ef1e77,P09,pre_q1,2,,,,,2026-12-14T14:47:17
+test,matteo,281f15,P09,pre_q3,2,,,,,2026-12-14T14:47:37
+test,matteo,224839,P21,post_q3,2,,,,,2026-12-14T14:47:43
+test,matteo,8aad59,P21,pre_q1,0,,,,,2026-12-14T14:47:50
+test,matteo,b1f18e,P09,post_q1,2,,,,,2026-12-14T14:48:02
+test,matteo,75f780,P05,post_q4,2,,,,,2026-12-14T14:48:12
+test,matteo,a708a4,P21,pre_q3,2,,,,,2026-12-14T14:48:26
+test,matteo,1cf6cc,P05,post_q5,2,,,,,2026-12-14T14:48:40
+test,matteo,a5b725,P25,pre_q4,0,,,,,2026-12-14T14:48:57
+F1-F3,claude,53da39,P21,F1,,NO_ANSWER,NO_ANSWER,,'Idk',2026-12-14T14:51:17
+F1-F3,claude,e5a076,P21,F2,,NO_ANSWER,NO_ANSWER,,'Idk',2026-12-14T14:51:17
+F1-F3,claude,f6d229,P21,F3,,NO_ANSWER,NO_ANSWER,,'Idk',2026-12-14T14:51:17
+F1-F3,claude,6104c9,P25,F1,,CHANCE,NO_EXTREME,,"rev conditions on fair coin but 'differs from what we expected' = any deviation, not 'at least as extreme'",2026-12-14T14:51:17
+F1-F3,claude,477244,P25,F2,,CORRECT,CORRECT,,unchanged,2026-12-14T14:51:17
+F1-F3,claude,38d967,P25,F3,,HARD_THRESHOLD,HARD_THRESHOLD;CHANCE,,first 'yes' with no reason (mirror of the 'not really' rule); rev 'not just given by luck' adds chance reading; asked tutor 'Explain to me',2026-12-14T14:51:17
+F1-F3,claude,c0c17d,P09,F1,,NO_EXTREME,CORRECT,,first 'observe 60 heads' = exactly this result,2026-12-14T14:51:17
+F1-F3,claude,da7243,P09,F2,,CORRECT,CORRECT,,'under those circumstances' accepted as implied H0 (Matteo's call); 0.1% vs 0.13% ignored (number rule); unchanged,2026-12-14T14:51:17
+F1-F3,claude,4b0509,P09,F3,,HARD_THRESHOLD,HARD_THRESHOLD,,"'it depends on the significance level' = alpha hedge, frames the difference as the decision; unchanged",2026-12-14T14:51:17
+F1-F3,claude,459161,P05,F1,,CHANCE,CORRECT,,first '<5% chance due to chance'; rev 'as extreme as these' counts as extremeness (agreed rule),2026-12-14T14:51:17
+F1-F3,claude,5a6428,P05,F2,,NO_EXTREME,NO_EXTREME,,'produce this result' without 'or more extreme'; unchanged,2026-12-14T14:51:17
+F1-F3,claude,ea8aa6,P05,F3,,HARD_THRESHOLD,CORRECT,,,2026-12-14T14:51:17
+O1-O3 theme,matteo,5f385a,P05,o1,,,,,The meaning of p,2026-12-14T14:58:38
+O1-O3 theme,matteo,98344d,P05,o2,,,,,Not stuck,2026-12-14T14:58:38
+O1-O3 theme,matteo,e9f407,P05,o3,,,,,Feedback,2026-12-14T14:58:38
+O1-O3 theme,matteo,7bf958,P09,o1,,,,,"Link to Z and visuals, Explanations and practice",2026-12-14T14:58:38
+O1-O3 theme,matteo,fbca4d,P09,o2,,,,,No answer or unclear -> Re-read the lesson or explanation,2026-12-14T14:58:38
+O1-O3 theme,matteo,ed29e9,P09,o3,,,,,Explanations,2026-12-14T14:58:38
+O1-O3 theme,matteo,572ee0,P21,o1,,,,,Concrete examples,2026-12-14T14:58:38
+O1-O3 theme,matteo,35af1d,P21,o2,,,,,The meaning of p -> Re-read the lesson or explanation,2026-12-14T14:58:38
+O1-O3 theme,matteo,0d25de,P21,o3,,,,,Understanding the concept,2026-12-14T14:58:38
+O1-O3 theme,matteo,e15f08,P25,o1,,,,,Explaining to the tutor,2026-12-14T14:58:38
+O1-O3 theme,matteo,061b12,P25,o2,,,,,No answer or unclear,2026-12-14T14:58:38
+O1-O3 theme,matteo,f5b307,P25,o3,,,,,"Feedback, Understanding the concept",2026-12-14T14:58:38
